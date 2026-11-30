@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GreenBus – Adaptive Generative UI (HCI Study)</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.js"></script>
+<script defer src="https://webgazer.cs.brown.edu/webgazer.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+  <!-- ===== Consent / start ===== -->
+  <div id="intro" class="overlay">
+    <div class="intro-card">
+      <h1>🚌 GreenBus – Adaptive Booking Study</h1>
+      <p>This prototype books a bus ticket. While you use it, your webcam is used <b>locally in your browser</b> to:</p>
+      <ul>
+        <li>read your facial expression (happy / neutral / negative)</li>
+        <li>estimate where you are looking (eye tracking)</li>
+      </ul>
+      <p>The interface regenerates itself when it thinks you dislike it, or after <b>10 s of neutral</b> expression. Nothing is uploaded.</p>
+      <label><input type="checkbox" id="useGaze" checked> Enable eye tracking (needs a short calibration)</label>
+      <div class="intro-actions">
+        <button id="startCam" class="btn-primary">Allow camera &amp; start</button>
+        <button id="startSim" class="btn-ghost">Start without camera (simulate)</button>
+      </div>
+      <p id="introStatus" class="muted"></p>
+    </div>
+  </div>
+
+  <!-- ===== Calibration ===== -->
+  <div id="calib" class="overlay hidden">
+    <p class="calib-msg">Look at each red dot and click it 5 times. <span id="calibLeft"></span></p>
+  </div>
+
+  <!-- ===== App ===== -->
+  <div id="shell">
+    <header class="topbar">
+      <div class="brand">🚌 GreenBus</div>
+      <ol id="progress" class="progress"></ol>
+    </header>
+    <main id="app" class="app"></main>
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <!-- ===== Researcher panel ===== -->
+  <aside id="panel" class="panel">
+    <div class="panel-head">
+      <b>Affect monitor</b>
+      <button id="panelToggle" class="mini">–</button>
+    </div>
+    <div id="panelBody">
+      <video id="cam" autoplay muted playsinline></video>
+      <div class="emo-row"><span>Emotion:</span> <b id="emoLabel">–</b></div>
+      <div id="emoBars"></div>
+      <div class="emo-row"><span>Neutral timer:</span> <b id="neutralTimer">0.0s</b></div>
+      <div class="emo-row"><span>Gaze:</span> <b id="gazeCta">–</b></div>
+      <div class="emo-row"><span>Current state:</span></div>
+      <code id="genomeView"></code>
+      <div class="sim">
+        <span class="muted">Simulate:</span>
+        <button data-sim="happy" class="mini">😊</button>
+        <button data-sim="neutral" class="mini">😐</button>
+        <button data-sim="angry" class="mini">😠</button>
+        <button data-sim="sad" class="mini">😞</button>
+        <button data-sim="off" class="mini">cam</button>
+      </div>
+      <div class="sim">
+        <button id="calibBtn" class="mini">👁 Calibrate eyes</button>
+        <button id="exportLog" class="mini">Export log (JSON)</button>
+        <button id="exportCsv" class="mini">CSV</button>
+      </div>
+      <div id="log" class="log"></div>
+    </div>
+  </aside>
+</body>
+</html>
