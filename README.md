@@ -28,9 +28,9 @@ If no AI is available, the app uses 5 built-in instruction styles: summary, step
 Requires Node 18 or later. No npm install needed.
 ```powershell
 $env:GEMINI_API_KEY="your-free-key"   # https://aistudio.google.com/apikey
-node server.js                         # open http://localhost:8000 in Chrome
+node dev-server.js                         # open http://localhost:8000 in Chrome
 ```
-For fully offline use, install [Ollama](https://ollama.com), run `ollama pull llama3.2`, then run `node server.js` without a key.
+For fully offline use, install [Ollama](https://ollama.com), run `ollama pull llama3.2`, then run `node dev-server.js` without a key.
 
 ## Deploy (Vercel, free)
 Import this GitHub repo at vercel.com and add the environment variable `GEMINI_API_KEY`. Static files are served from the repo root, and `api/generate-ui.js` and `api/health.js` run as serverless functions.
@@ -42,7 +42,7 @@ Import this GitHub repo at vercel.com and add the environment variable `GEMINI_A
 | `app.js` | Sensing, adaptation policy, GenUI renderer, booking flow, scoring, logging |
 | `lib/genui.js` | LLM prompt, UI-spec schema, Gemini/Ollama calls, validation |
 | `api/*.js` | Vercel serverless functions |
-| `server.js` | Local server |
+| `dev-server.js` | Local server (not used on Vercel) |
 
 ## Privacy and limitations
 - Webcam video is processed only in the browser. Only emotion labels and scores, gaze percentages and task info are sent to the LLM.

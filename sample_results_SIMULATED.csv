@@ -1,0 +1,6 @@
+data_source,participant,task,style,styleChosenBy,stylesSeen,switches,instructionSeconds,taskSeconds,correct,of,instructionReopens,dominantEmotion,gazeOnInstructionsPct,styleOrder
+SIMULATED EXAMPLE - replace with real export,P1,1,Visual road-map,user,2,1,24.6,71.3,6,6,0,neutral,64,Quick Facts Card(ai) > Visual road-map(ai)
+SIMULATED EXAMPLE - replace with real export,P2,1,Calm step guide,user,3,2,38.2,88.9,5,6,1,sad,41,Fresh Start(ai) > Bus chart first(ai) > Calm step guide(ai)
+SIMULATED EXAMPLE - replace with real export,P3,1,Worked example,limit,5,4,62.8,95.4,4,6,2,neutral,29,Summary(ai) > Checklist(ai) > Flow diagram(ai) > FAQ helper(ai) > Worked example(ai)
+SIMULATED EXAMPLE - replace with real export,P4,1,Playful flow,user,1,0,15.1,58.7,6,6,0,happy,72,Playful flow(ai)
+SIMULATED EXAMPLE - replace with real export,P5,1,Big facts first,user,3,2,33.5,80.2,5,6,1,angry,38,Step list(ai) > Example card(ai) > Big facts first(ai)
