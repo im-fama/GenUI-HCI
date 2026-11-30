@@ -37,8 +37,8 @@ http.createServer(async (req, res) => {
       return res.end(JSON.stringify({ ai: await aiAvailable(), provider: PROVIDER }));
     }
     const rel = decodeURIComponent(req.url.split('?')[0]).replace(/^\/+/, '') || 'index.html';
-    const file = path.join(here, rel);
-    if (!file.startsWith(here) || rel.startsWith('node_modules') || rel === 'dev-server.js') { res.writeHead(403); return res.end(); }
+    const file = path.join(here, 'public', rel);
+    if (!file.startsWith(path.join(here, 'public'))) { res.writeHead(403); return res.end(); }
     const data = await fs.readFile(file);
     res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream' });
     res.end(data);

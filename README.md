@@ -38,8 +38,8 @@ Import this GitHub repo at vercel.com and add the environment variable `GEMINI_A
 ## Files
 | File | Purpose |
 |---|---|
-| `index.html`, `style.css` | Page and styles |
-| `app.js` | Sensing, adaptation policy, GenUI renderer, booking flow, scoring, logging |
+| `public/index.html`, `public/style.css` | Page and styles |
+| `public/app.js` | Sensing, adaptation policy, GenUI renderer, booking flow, scoring, logging |
 | `lib/genui.js` | LLM prompt, UI-spec schema, Gemini/Ollama calls, validation |
 | `api/*.js` | Vercel serverless functions |
 | `dev-server.js` | Local server (not used on Vercel) |
